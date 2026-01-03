@@ -82,7 +82,7 @@ public class Application {
 
         AggregateIterable<Document> results = collection.aggregate(Arrays.asList(vectorStage, projectStage));
 
-        return results.into(new ArrayList<>()).stream().map(e -> e.getString("title")).toList();
+        return results.into(new ArrayList<>()).stream().map(e -> e.getString("title") + " { " + e.getDouble("score") + " }").toList();
     }
 
     public static void addEvents(MongoCollection<Document> collection)
